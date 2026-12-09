@@ -62,13 +62,7 @@ include_directories(
   ${mrs_mpc_solvers_INCLUDE_DIRS}
 )
 
-# Landoff Tracker
-
-add_library(MrsUavTrackers_LandoffTracker SHARED
-  src/landoff_tracker.cpp
-  )
-
-target_link_libraries(MrsUavTrackers_LandoffTracker
+set(TARGET_DEPENDENCIES
   rclcpp::rclcpp
   rclcpp_components::component
   ${mrs_msgs_TARGETS}
@@ -79,6 +73,16 @@ target_link_libraries(MrsUavTrackers_LandoffTracker
   mrs_uav_managers::mrs_uav_managers
   Eigen3::Eigen
   ${mrs_mpc_solvers_TARGETS}
+)
+
+# Landoff Tracker
+
+add_library(MrsUavTrackers_LandoffTracker SHARED
+  src/landoff_tracker.cpp
+  )
+
+target_link_libraries(MrsUavTrackers_LandoffTracker
+  ${TARGET_DEPENDENCIES}
   )
 
 target_compile_definitions(MrsUavTrackers_LandoffTracker PRIVATE USE_ROS_TIMER=${USE_ROS_TIMER})
@@ -90,16 +94,7 @@ add_library(MrsUavTrackers_LineTracker SHARED
   )
 
 target_link_libraries(MrsUavTrackers_LineTracker
-  rclcpp::rclcpp
-  rclcpp_components::component
-  ${mrs_msgs_TARGETS}
-  mrs_lib::mrs_lib
-  pluginlib::pluginlib
-  ${geometry_msgs_TARGETS}
-  ${sensor_msgs_TARGETS}
-  mrs_uav_managers::mrs_uav_managers
-  Eigen3::Eigen
-  ${mrs_mpc_solvers_TARGETS}
+  ${TARGET_DEPENDENCIES}
   )
 
 target_compile_definitions(MrsUavTrackers_LineTracker PRIVATE USE_ROS_TIMER=${USE_ROS_TIMER})
@@ -111,16 +106,7 @@ add_library(MrsUavTrackers_MpcTracker SHARED
   )
 
 target_link_libraries(MrsUavTrackers_MpcTracker
-  rclcpp::rclcpp
-  rclcpp_components::component
-  ${mrs_msgs_TARGETS}
-  mrs_lib::mrs_lib
-  pluginlib::pluginlib
-  ${geometry_msgs_TARGETS}
-  ${sensor_msgs_TARGETS}
-  mrs_uav_managers::mrs_uav_managers
-  Eigen3::Eigen
-  ${mrs_mpc_solvers_TARGETS}
+  ${TARGET_DEPENDENCIES}
   )
 
 target_link_libraries(MrsUavTrackers_MpcTracker
@@ -136,16 +122,7 @@ add_library(MrsUavTrackers_MidairActivationTracker SHARED
   )
 
 target_link_libraries(MrsUavTrackers_MidairActivationTracker
-  rclcpp::rclcpp
-  rclcpp_components::component
-  ${mrs_msgs_TARGETS}
-  mrs_lib::mrs_lib
-  pluginlib::pluginlib
-  ${geometry_msgs_TARGETS}
-  ${sensor_msgs_TARGETS}
-  mrs_uav_managers::mrs_uav_managers
-  Eigen3::Eigen
-  ${mrs_mpc_solvers_TARGETS}
+  ${TARGET_DEPENDENCIES}
   )
 
 target_compile_definitions(MrsUavTrackers_MidairActivationTracker PRIVATE USE_ROS_TIMER=${USE_ROS_TIMER})
@@ -157,16 +134,7 @@ add_library(MrsUavTrackers_FlipTracker SHARED
   )
 
 target_link_libraries(MrsUavTrackers_FlipTracker
-  rclcpp::rclcpp
-  rclcpp_components::component
-  ${mrs_msgs_TARGETS}
-  mrs_lib::mrs_lib
-  pluginlib::pluginlib
-  ${geometry_msgs_TARGETS}
-  ${sensor_msgs_TARGETS}
-  mrs_uav_managers::mrs_uav_managers
-  Eigen3::Eigen
-  ${mrs_mpc_solvers_TARGETS}
+  ${TARGET_DEPENDENCIES}
   )
 
 target_compile_definitions(MrsUavTrackers_FlipTracker PRIVATE USE_ROS_TIMER=${USE_ROS_TIMER})
