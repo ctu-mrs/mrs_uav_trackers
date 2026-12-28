@@ -7,6 +7,7 @@ tmux_options: -f <%= `ros2 pkg prefix --share mrs_uav_core`.strip %>/config/tmux
 # you can modify these
 startup_window: flip
 pre_window: export UAV_NAME=uav1;
+            export RUN_TYPE=simulation;
             export UAV_TYPE=x500;
             export PLATFORM_CONFIG=`ros2 pkg prefix mrs_multirotor_simulator`/share/mrs_multirotor_simulator/config/mrs_uav_system/$UAV_TYPE.yaml;
             export USE_SIM_TIME="true";
@@ -36,7 +37,7 @@ windows:
       layout: tiled
       panes:
         - ros2 launch mrs_uav_autostart automatic_start.launch.py custom_config:=./config/custom_config.yaml
-        - waitForCore && ./takeoff.sh
+        - waitForCore && waitForAutomaticStart && armAndOffboard
   - status:
       layout: tiled
       panes:
