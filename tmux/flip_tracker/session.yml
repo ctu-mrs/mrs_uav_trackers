@@ -57,4 +57,4 @@ windows:
   - layout:
       layout: tiled
       panes:
-        - waitForCore; ~/.i3/layout_manager.sh ./layout.json
+        - waitForCore && applyI3Layout ./layout.json 'RViz$' 'rqt$'
